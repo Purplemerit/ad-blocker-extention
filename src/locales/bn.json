@@ -1,0 +1,20 @@
+{
+  "app_name": "AegisBlock",
+  "enabled": "সক্রিয়",
+  "disabled": "নিষ্ক্রিয়",
+  "blocked_today": "আজ ব্লক করা হয়েছে",
+  "this_page": "এই পৃষ্ঠা",
+  "whitelist_site": "এই সাইটটি হোয়াইটলিস্ট করুন",
+  "options": "সেটিংস",
+  "diagnostics": "ডায়াগনস্টিক",
+  "filter_lists": "ফিল্টার তালিকা",
+  "privacy": "গোপনীয়তা",
+  "performance": "কর্মক্ষমতা",
+  "language": "ভাষা",
+  "whitelist": "হোয়াইটলিস্ট",
+  "import_export": "আমদানি / রপ্তানি",
+  "license": "লাইসেন্স",
+  "free_version": "মুক্ত সংস্করণ",
+  "pro_version": "প্রো সংস্করণ",
+  "upgrade_to_pro": "প্রোতে আপগ্রেড করুন"
+}

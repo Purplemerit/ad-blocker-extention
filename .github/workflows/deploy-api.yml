@@ -1,0 +1,48 @@
+name: Deploy API to Railway
+
+on:
+  push:
+    branches: [main, production]
+    paths:
+      - 'api/**'
+      - '.github/workflows/deploy-api.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 'api/package-lock.json'
+
+      - name: Install dependencies
+        working-directory: ./api
+        run: npm ci
+
+      - name: Run tests
+        working-directory: ./api
+        run: npm test --if-present
+
+      - name: Deploy to Railway
+        uses: bervProject/railway-deploy@main
+        with:
+          railway_token: ${{ secrets.RAILWAY_TOKEN }}
+          service: 'aegisblock-api'
+
+      - name: Health check
+        run: |
+          sleep 10
+          curl --fail ${{ secrets.API_URL }}/api/health || exit 1
+
+      - name: Notify deployment
+        if: success()
+        run: |
+          echo "✅ API deployed successfully to Railway"
+          echo "API URL: ${{ secrets.API_URL }}"

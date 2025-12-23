@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upgrade to AegisBlock Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 600px;
+      width: 100%;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .pricing-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      padding: 30px;
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    .price {
+      font-size: 56px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .price-period {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-bottom: 15px;
+    }
+
+    .price-savings {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .features {
+      text-align: left;
+      margin: 30px 0;
+    }
+
+    .features h2 {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .features ul {
+      list-style: none;
+    }
+
+    .features li {
+      padding: 12px 0;
+      color: #555;
+      font-size: 16px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+    }
+
+    .features li::before {
+      content: "✅ ";
+      margin-right: 10px;
+    }
+
+    .payment-methods {
+      margin: 30px 0;
+    }
+
+    .payment-methods h3 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .payment-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .payment-btn {
+      padding: 14px 24px;
+      border: 2px solid #667eea;
+      background: white;
+      color: #667eea;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .payment-btn:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .payment-btn:active {
+      transform: translateY(0);
+    }
+
+    .security-note {
+      color: #999;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    .trial-info {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+      color: #856404;
+    }
+
+    .trial-info strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 15% auto;
+      padding: 40px;
+      border-radius: 16px;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-content h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .modal-content p {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .loader {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .success-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .error-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    /* Email Input Form */
+    .payment-form {
+      margin: 20px 0;
+      display: none;
+    }
+
+    .payment-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .tier-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tier-option {
+      flex: 1;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .tier-option:hover {
+      border-color: #667eea;
+    }
+
+    .tier-option.selected {
+      border-color: #667eea;
+      background-color: #f0f3ff;
+    }
+
+    .tier-option .tier-name {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .tier-option .tier-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 Upgrade to AegisBlock Pro</h1>
+    <p class="subtitle">Unlock unlimited ad blocking and premium features</p>
+
+    <div class="trial-info" id="trialInfo" style="display: none;">
+      <strong>Your Free Trial Status</strong>
+      <span id="trialStatusText">Loading...</span>
+    </div>
+
+    <div class="pricing-card">
+      <div class="price">₹499</div>
+      <div class="price-period">per year</div>
+      <div class="price-savings">Save 58% vs monthly</div>
+    </div>
+
+    <div class="features">
+      <h2>Pro Features</h2>
+      <ul>
+        <li>Unlimited ad blocking</li>
+        <li>Advanced filter lists</li>
+        <li>Priority customer support</li>
+        <li>Custom filter rules</li>
+        <li>No ads, no trackers</li>
+        <li>Regular filter updates</li>
+        <li>Multi-device support</li>
+      </ul>
+    </div>
+
+    <div class="payment-methods">
+      <h3>Choose Payment Method</h3>
+      <div class="payment-buttons">
+        <button class="payment-btn" onclick="initiatePayment('phonepe')">
+          📱 PhonePe (UPI/Cards/Net Banking)
+        </button>
+        <button class="payment-btn" onclick="initiatePayment('razorpay')">
+          🏦 Razorpay (UPI/Cards/Net Banking)
+        </button>
+        <button class="payment-btn" onclick="initiatePayment('stripe')">
+          💳 Credit/Debit Card (Stripe)
+        </button>
+        <button class="payment-btn" onclick="initiatePayment('upi')">
+          📱 Direct UPI Payment
+        </button>
+      </div>
+    </div>
+
+    <!-- Payment Status Modal -->
+    <div id="paymentModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <h3 id="modalTitle">Processing Payment...</h3>
+        <p id="modalMessage">Please wait while we process your payment.</p>
+        <div id="modalLoader" class="loader"></div>
+        <button id="modalCloseBtn" class="payment-btn" style="display: none;" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+
+    <p class="security-note">🔒 Secure payment. Your data is safe.</p>
+  </div>
+
+  <script>
+    // Configuration
+    const API_BASE_URL = 'http://localhost:3000'; // Change to your production API URL
+    const API = typeof chrome !== 'undefined' ? chrome : (typeof browser !== 'undefined' ? browser : null);
+
+    let currentTier = 'pro'; // Default tier
+
+    // Load trial status if in extension
+    if (API && API.runtime) {
+      API.runtime.sendMessage({ type: 'GET_TRIAL_STATUS' }, (response) => {
+        if (response && response.status) {
+          const status = response.status;
+          const trialInfo = document.getElementById('trialInfo');
+          const trialStatusText = document.getElementById('trialStatusText');
+
+          if (!status.hasLicense) {
+            trialInfo.style.display = 'block';
+
+            if (status.expired) {
+              trialStatusText.textContent = 'Your trial has expired. Upgrade now to continue blocking ads!';
+            } else if (status.inTrial) {
+              if (status.daysRemaining > 1) {
+                trialStatusText.textContent = `${status.daysRemaining} days remaining in your free trial`;
+              } else {
+                trialStatusText.textContent = `${status.hoursRemaining} hours remaining in your free trial`;
+              }
+            } else {
+              trialStatusText.textContent = `${status.daysRemaining} days free trial available`;
+            }
+          }
+        }
+      });
+    }
+
+    // Modal functions
+    function showModal(title, message, showLoader = true) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalLoader').style.display = showLoader ? 'block' : 'none';
+      document.getElementById('modalCloseBtn').style.display = 'none';
+      document.getElementById('paymentModal').style.display = 'block';
+    }
+
+    function showSuccess(message) {
+      document.getElementById('modalTitle').innerHTML = '<div class="success-icon">✅</div>Payment Successful!';
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalLoader').style.display = 'none';
+      document.getElementById('modalCloseBtn').style.display = 'block';
+    }
+
+    function showError(message) {
+      document.getElementById('modalTitle').innerHTML = '<div class="error-icon">❌</div>Payment Failed';
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalLoader').style.display = 'none';
+      document.getElementById('modalCloseBtn').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    // Get user email
+    function getUserEmail() {
+      // Try to get from extension storage
+      if (API && API.storage) {
+        return new Promise((resolve) => {
+          API.storage.local.get(['userEmail'], (result) => {
+            if (result.userEmail) {
+              resolve(result.userEmail);
+            } else {
+              const email = prompt('Please enter your email address:');
+              if (email && validateEmail(email)) {
+                API.storage.local.set({ userEmail: email });
+                resolve(email);
+              } else {
+                resolve(null);
+              }
+            }
+          });
+        });
+      } else {
+        // Fallback for standalone page
+        const email = prompt('Please enter your email address:');
+        return Promise.resolve(validateEmail(email) ? email : null);
+      }
+    }
+
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    // PhonePe Payment Flow
+    async function initiatePhonePePayment(email, tier, phone = null) {
+      try {
+        showModal('Initiating Payment...', 'Please wait while we prepare your payment.');
+
+        const response = await fetch(`${API_BASE_URL}/api/checkout/phonepe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: email,
+            tier: tier,
+            phone: phone || '0000000000'
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed to initiate payment');
+        }
+
+        // Store transaction ID for polling
+        const merchantTransactionId = data.merchantTransactionId;
+        if (API && API.storage) {
+          API.storage.local.set({ pendingTransaction: merchantTransactionId, pendingEmail: email });
+        } else {
+          localStorage.setItem('pendingTransaction', merchantTransactionId);
+          localStorage.setItem('pendingEmail', email);
+        }
+
+        // Create a form and submit to PhonePe
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = data.phonePeRequest.url;
+        form.style.display = 'none';
+
+        const requestInput = document.createElement('input');
+        requestInput.type = 'hidden';
+        requestInput.name = 'request';
+        requestInput.value = data.phonePeRequest.body.request;
+        form.appendChild(requestInput);
+
+        document.body.appendChild(form);
+
+        // Submit form to redirect to PhonePe
+        form.submit();
+
+        // Start polling for payment status (in case webhook fails)
+        setTimeout(() => pollPaymentStatus(merchantTransactionId, email), 5000);
+
+      } catch (error) {
+        console.error('PhonePe payment error:', error);
+        showError(error.message || 'Failed to initiate payment. Please try again.');
+      }
+    }
+
+    // Poll payment status
+    async function pollPaymentStatus(merchantTransactionId, email, attempts = 0) {
+      if (attempts > 60) { // Stop after 5 minutes (60 * 5 seconds)
+        showError('Payment verification timed out. Please contact support if money was deducted.');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/webhook/phonepe/status/${merchantTransactionId}`);
+        const data = await response.json();
+
+        if (data.success && data.code === 'PAYMENT_SUCCESS') {
+          // Payment successful - get license
+          await getLicense(email);
+        } else if (data.code === 'PAYMENT_PENDING') {
+          // Keep polling
+          setTimeout(() => pollPaymentStatus(merchantTransactionId, email, attempts + 1), 5000);
+        } else {
+          showError('Payment failed or was cancelled. Please try again.');
+        }
+      } catch (error) {
+        console.error('Status polling error:', error);
+        // Continue polling on error
+        setTimeout(() => pollPaymentStatus(merchantTransactionId, email, attempts + 1), 5000);
+      }
+    }
+
+    // Get license after successful payment
+    async function getLicense(email) {
+      try {
+        showModal('Activating License...', 'Your payment was successful. Activating your Pro license...');
+
+        // Poll for license (webhook should have issued it)
+        let attempts = 0;
+        const checkLicense = async () => {
+          try {
+            const response = await fetch(`${API_BASE_URL}/api/license/verify`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email })
+            });
+
+            const data = await response.json();
+
+            if (data.valid && data.token) {
+              // Store license token
+              if (API && API.storage) {
+                await API.storage.local.set({
+                  licenseToken: data.token,
+                  isPro: data.isPro,
+                  tier: data.tier
+                });
+
+                // Notify background script
+                if (API.runtime) {
+                  API.runtime.sendMessage({ type: 'LICENSE_UPDATED', token: data.token });
+                }
+              } else {
+                localStorage.setItem('licenseToken', data.token);
+              }
+
+              showSuccess(`Your ${data.tier.toUpperCase()} license has been activated! You can now enjoy premium features.`);
+
+              // Clean up pending transaction
+              if (API && API.storage) {
+                API.storage.local.remove(['pendingTransaction', 'pendingEmail']);
+              } else {
+                localStorage.removeItem('pendingTransaction');
+                localStorage.removeItem('pendingEmail');
+              }
+
+              // Reload after 3 seconds
+              setTimeout(() => {
+                window.location.reload();
+              }, 3000);
+
+            } else if (attempts < 10) {
+              // Retry
+              attempts++;
+              setTimeout(checkLicense, 2000);
+            } else {
+              throw new Error('License activation timed out. Please contact support.');
+            }
+          } catch (error) {
+            if (attempts < 10) {
+              attempts++;
+              setTimeout(checkLicense, 2000);
+            } else {
+              throw error;
+            }
+          }
+        };
+
+        await checkLicense();
+
+      } catch (error) {
+        console.error('License retrieval error:', error);
+        showError(error.message || 'Failed to activate license. Please contact support with your transaction ID.');
+      }
+    }
+
+    // Main payment initiation function
+    async function initiatePayment(method) {
+      if (method === 'phonepe') {
+        const email = await getUserEmail();
+
+        if (!email) {
+          alert('Valid email is required for payment.');
+          return;
+        }
+
+        // Ask for phone number (optional for PhonePe)
+        const phone = prompt('Enter your phone number (optional):') || null;
+
+        await initiatePhonePePayment(email, currentTier, phone);
+
+      } else if (method === 'stripe') {
+        alert('Stripe integration - Coming soon!');
+      } else if (method === 'razorpay') {
+        alert('Razorpay integration - Coming soon!');
+      } else if (method === 'upi') {
+        alert('Direct UPI integration - Coming soon!');
+      }
+    }
+
+    // Check for pending transaction on page load (user returned from PhonePe)
+    window.addEventListener('DOMContentLoaded', async () => {
+      let pendingTransaction, pendingEmail;
+
+      if (API && API.storage) {
+        const result = await new Promise(resolve => {
+          API.storage.local.get(['pendingTransaction', 'pendingEmail'], resolve);
+        });
+        pendingTransaction = result.pendingTransaction;
+        pendingEmail = result.pendingEmail;
+      } else {
+        pendingTransaction = localStorage.getItem('pendingTransaction');
+        pendingEmail = localStorage.getItem('pendingEmail');
+      }
+
+      if (pendingTransaction && pendingEmail) {
+        showModal('Checking Payment Status...', 'Please wait while we verify your payment.');
+        pollPaymentStatus(pendingTransaction, pendingEmail);
+      }
+    });
+
+    // If opened from extension, show message
+    if (API && API.runtime) {
+      console.log('Upgrade page opened from extension');
+    } else {
+      console.log('Upgrade page opened directly (for testing)');
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+

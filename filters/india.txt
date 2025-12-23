@@ -1,0 +1,114 @@
+! Indian Ad Networks and Trackers Filter List
+! Maintained by AegisBlock Team
+! Last updated: 2024
+
+! Indian Ad Networks
+||adnetwork.in^
+||adnetwork.co.in^
+||ads.indiatimes.com^
+||ads.timesofindia.com^
+||adserver.indiatimes.com^
+||ads.rediff.com^
+||ads.ndtv.com^
+||advertising.ndtv.com^
+||ads.hindustantimes.com^
+||ads.thehindu.com^
+||adserver.thehindu.com^
+||ads.oneindia.in^
+||adserver.oneindia.in^
+||ads.yahoo.com/india^
+||ads.google.co.in^
+||doubleclick.net^$domain=~google.co.in
+||googlesyndication.com^$domain=~google.co.in
+
+! Indian E-commerce Trackers
+||tracking.flipkart.com^
+||analytics.flipkart.com^
+||tracking.amazon.in^
+||analytics.amazon.in^
+||tracking.snapdeal.com^
+||analytics.snapdeal.com^
+||tracking.myntra.com^
+||analytics.myntra.com^
+||tracking.paytm.com^
+||analytics.paytm.com^
+||tracking.makemytrip.com^
+||analytics.makemytrip.com^
+||tracking.irctc.co.in^
+||analytics.irctc.co.in^
+
+! Indian News & Media Trackers
+||tracking.timesofindia.com^
+||analytics.timesofindia.com^
+||tracking.indiatimes.com^
+||analytics.indiatimes.com^
+||tracking.hindustantimes.com^
+||analytics.hindustantimes.com^
+||tracking.ndtv.com^
+||analytics.ndtv.com^
+||tracking.thehindu.com^
+||analytics.thehindu.com^
+||tracking.indianexpress.com^
+||analytics.indianexpress.com^
+
+! Indian Social Media Trackers
+||tracking.sharechat.com^
+||analytics.sharechat.com^
+||tracking.mojapp.in^
+||analytics.mojapp.in^
+||tracking.joshapp.in^
+||analytics.joshapp.in^
+||tracking.roposo.com^
+||analytics.roposo.com^
+||tracking.mitron.tv^
+||analytics.mitron.tv^
+
+! Indian Video Platform Trackers
+||tracking.hotstar.com^
+||analytics.hotstar.com^
+||tracking.zee5.com^
+||analytics.zee5.com^
+||tracking.sonyliv.com^
+||analytics.sonyliv.com^
+||tracking.voot.com^
+||analytics.voot.com^
+||tracking.mxplayer.in^
+||analytics.mxplayer.in^
+
+! Indian Payment Gateway Trackers
+||tracking.razorpay.com^
+||analytics.razorpay.com^
+||tracking.paytm.com^
+||analytics.paytm.com^
+||tracking.phonepe.com^
+||analytics.phonepe.com^
+||tracking.gpay.in^
+||analytics.gpay.in^
+||tracking.bhimupi.in^
+||analytics.bhimupi.in^
+
+! Common Indian Ad Patterns
+/ads/india/
+/advertisement/india/
+/banner/india/
+/promo/india/
+/sponsor/india/
+/adserver/india/
+/adnetwork/india/
+/tracking/india/
+/analytics/india/
+
+! Element Hiding Rules for Indian Sites
+##.ad-banner
+##.advertisement
+##.ads-container
+##.ad-wrapper
+##.sponsored-content
+##.promo-banner
+##div[class*="ad"]
+##div[id*="ad"]
+##div[class*="advertisement"]
+##div[id*="advertisement"]
+##div[class*="banner"]
+##div[id*="banner"]
+

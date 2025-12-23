@@ -1,0 +1,132 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  lint:
+    name: Lint Code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:coverage
+      - uses: codecov/codecov-action@v3
+        with:
+          files: ./coverage/lcov.info
+          fail_ci_if_error: false
+
+  build:
+    name: Build Extensions
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - name: Upload Chrome build
+        uses: actions/upload-artifact@v3
+        with:
+          name: chrome-extension
+          path: dist/chrome
+      - name: Upload Firefox build
+        uses: actions/upload-artifact@v3
+        with:
+          name: firefox-extension
+          path: dist/firefox
+
+  e2e-chrome:
+    name: E2E Tests (Chrome)
+    runs-on: ubuntu-latest
+    needs: [build]
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build:chrome
+      - run: npm run test:e2e:chrome
+
+  e2e-firefox:
+    name: E2E Tests (Firefox)
+    runs-on: ubuntu-latest
+    needs: [build]
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build:firefox
+      - run: npm run test:e2e:firefox
+
+  security:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+
+  package:
+    name: Package Extensions
+    runs-on: ubuntu-latest
+    needs: [build, e2e-chrome, e2e-firefox]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - name: Package Chrome Extension
+        run: |
+          cd dist/chrome
+          zip -r ../../aegisblock-chrome.zip .
+      - name: Package Firefox Extension
+        run: |
+          cd dist/firefox
+          zip -r ../../aegisblock-firefox.xpi .
+      - name: Upload Chrome Package
+        uses: actions/upload-artifact@v3
+        with:
+          name: aegisblock-chrome-crx
+          path: aegisblock-chrome.zip
+      - name: Upload Firefox Package
+        uses: actions/upload-artifact@v3
+        with:
+          name: aegisblock-firefox-xpi
+          path: aegisblock-firefox.xpi

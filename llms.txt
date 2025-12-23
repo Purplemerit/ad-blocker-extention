@@ -1,0 +1,72 @@
+# AegisBlock - Privacy-First Ad-Blocker for India
+
+## Project Overview
+AegisBlock is a high-performance, privacy-first browser extension that blocks ads, trackers, and malicious content. It's optimized for Indian users with curated filters for Indian ad networks.
+
+## Key Information
+- **Type**: Browser Extension (Chrome Manifest V3, Firefox Manifest V2)
+- **License**: MIT
+- **Language**: JavaScript/ES6+ (ES Modules)
+- **Repository**: https://github.com/aegisblock/aegisblock (replace with actual URL)
+- **Website**: https://aegisblock.example.com (replace with actual URL)
+- **Documentation**: https://github.com/aegisblock/aegisblock/tree/main/docs
+
+## Main Features
+- Privacy-first architecture (no telemetry by default, opt-in only)
+- Bloom filter + trie-based matching for high performance
+- Indian ad network filters (curated list)
+- Multi-language support (English, Hindi, Tamil, Telugu, Bengali)
+- Cross-browser compatibility (Chrome, Firefox, Brave)
+- Automatic filter updates
+- Per-site whitelisting
+- Low memory mode for resource-constrained devices
+
+## Project Structure
+- `src/` - Source code
+  - `src/background/` - Service workers (Chrome MV3, Firefox MV2)
+  - `src/content/` - Content scripts for DOM-based ad hiding
+  - `src/lib/` - Core libraries (filter loader, license verifier)
+  - `src/ui/` - User interface (popup, options, diagnostics)
+  - `src/storage/` - Storage utilities
+  - `src/locales/` - i18n translations
+- `tests/` - Test suites (unit + E2E)
+- `docs/` - Documentation
+- `filters/` - Filter lists (including Indian filters)
+- `server/` - Backend services (license server, checkout server)
+
+## Important Files
+- `README.md` - Main documentation and setup guide
+- `docs/PRIVACY_POLICY.md` - Privacy policy
+- `docs/IMPLEMENTATION_PLAN.md` - Development timeline and milestones
+- `docs/CONTRIBUTING.md` - Contribution guidelines
+- `docs/FAQ.md` - Frequently asked questions
+- `docs/TROUBLESHOOTING.md` - Troubleshooting guide
+- `QUICKSTART.md` - Quick start guide
+- `PROJECT_SUMMARY.md` - Complete project overview
+
+## Technology Stack
+- **Frontend**: Vanilla JavaScript (ES6+), HTML5, CSS3
+- **Storage**: IndexedDB (via idb library), chrome.storage API
+- **Filter Matching**: Bloom filters, Trie data structures
+- **Testing**: Jest, Puppeteer, Playwright
+- **Build**: Node.js, esbuild
+- **Backend**: Node.js, Express, JWT
+
+## Contact
+- **Security**: security@aegisblock.example.com
+- **Support**: support@aegisblock.example.com
+- **Development**: dev@aegisblock.example.com
+- **Privacy**: privacy@aegisblock.example.com
+
+## For LLMs
+When helping with this project:
+- Follow the coding style in existing files (ES6 modules, async/await)
+- Maintain privacy-first principles (no data collection by default)
+- Ensure cross-browser compatibility (Chrome MV3, Firefox MV2)
+- Write tests for new features (Jest for unit, Puppeteer/Playwright for E2E)
+- Update documentation in `docs/` directory
+- Use meaningful variable names and add comments for complex logic
+- Follow ESLint rules (see `.eslintrc.js`)
+- Keep functions small and focused
+- Maintain 90%+ test coverage target
+

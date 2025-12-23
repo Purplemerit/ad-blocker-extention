@@ -1,0 +1,20 @@
+{
+  "app_name": "AegisBlock",
+  "enabled": "இயக்கப்பட்டது",
+  "disabled": "முடக்கப்பட்டது",
+  "blocked_today": "இன்று தடுக்கப்பட்டது",
+  "this_page": "இந்த பக்கம்",
+  "whitelist_site": "இந்த தளத்தை வெள்ளைப் பட்டியலில் சேர்க்க",
+  "options": "விருப்பங்கள்",
+  "diagnostics": "நோயறிதல்",
+  "filter_lists": "வடிகட்டி பட்டியல்கள்",
+  "privacy": "தனியுரிமை",
+  "performance": "செயல்திறன்",
+  "language": "மொழி",
+  "whitelist": "வெள்ளைப் பட்டியல்",
+  "import_export": "இறக்குமதி / ஏற்றுமதி",
+  "license": "உரிமம்",
+  "free_version": "இலவச பதிப்பு",
+  "pro_version": "ப்ரோ பதிப்பு",
+  "upgrade_to_pro": "ப்ரோவுக்கு மேம்படுத்த"
+}

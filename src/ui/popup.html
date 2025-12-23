@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisBlock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AegisBlock</h1>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="toggleEnabled" checked>
+          <span class="slider"></span>
+        </label>
+        <span id="statusText">Enabled</span>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value" id="blockedCount">0</div>
+        <div class="stat-label">Blocked Today</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="currentTabCount">0</div>
+        <div class="stat-label">This Page</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="whitelistBtn" class="btn btn-secondary">Whitelist This Site</button>
+      <button id="optionsBtn" class="btn btn-primary">Options</button>
+    </div>
+
+    <div class="footer">
+      <a href="diagnostics.html" target="_blank" id="diagnosticsLink">Diagnostics</a>
+      <span id="version">v1.0.0</span>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
+

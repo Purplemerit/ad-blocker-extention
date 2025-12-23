@@ -1,0 +1,20 @@
+{
+  "app_name": "AegisBlock",
+  "enabled": "ప్రారంభించబడింది",
+  "disabled": "నిలిపివేయబడింది",
+  "blocked_today": "ఈరోజు నిరోధించబడింది",
+  "this_page": "ఈ పేజీ",
+  "whitelist_site": "ఈ సైట్‌ను వైట్‌లిస్ట్ చేయండి",
+  "options": "ఎంపికలు",
+  "diagnostics": "నిర్ధారణ",
+  "filter_lists": "ఫిల్టర్ జాబితాలు",
+  "privacy": "గోప్యత",
+  "performance": "పనితీరు",
+  "language": "భాష",
+  "whitelist": "వైట్‌లిస్ట్",
+  "import_export": "దిగుమతి / ఎగుమతి",
+  "license": "లైసెన్స్",
+  "free_version": "ఉచిత వెర్షన్",
+  "pro_version": "ప్రో వెర్షన్",
+  "upgrade_to_pro": "ప్రోకి అప్‌గ్రేడ్ చేయండి"
+}

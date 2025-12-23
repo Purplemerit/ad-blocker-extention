@@ -1,0 +1,104 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "AegisBlock - Privacy-first ad blocker optimized for Indian users. Block ads, trackers, and malicious content while maintaining your privacy." } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title} | AegisBlock</title>
+  <meta name="description" content={description}>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={Astro.url}>
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/src/styles/global.css">
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L4 10v12l12 8 12-8V10L16 2z" fill="#3b82f6"/>
+            <path d="M16 12L12 14v4l4 2 4-2v-4l-4-2z" fill="white"/>
+          </svg>
+          <span style="font-size: 1.5rem; font-weight: 700; color: var(--color-text);">AegisBlock</span>
+        </div>
+
+        <div style="display: flex; gap: 2rem; align-items: center;">
+          <a href="/" style="font-weight: 500;">Home</a>
+          <a href="/features" style="font-weight: 500;">Features</a>
+          <a href="/pricing" style="font-weight: 500;">Pricing</a>
+          <a href="/download" style="font-weight: 500;">Download</a>
+          <a href="/support" style="font-weight: 500;">Support</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer style="background-color: var(--color-bg-alt); padding: 3rem 0; margin-top: 4rem;">
+    <div class="container">
+      <div class="grid grid-4">
+        <div>
+          <h4>AegisBlock</h4>
+          <p style="font-size: 0.875rem;">Privacy-first ad blocker for India</p>
+        </div>
+
+        <div>
+          <h5>Product</h5>
+          <ul style="list-style: none; font-size: 0.875rem;">
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/download">Download</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Support</h5>
+          <ul style="list-style: none; font-size: 0.875rem;">
+            <li><a href="/docs">Documentation</a></li>
+            <li><a href="/support">Help Center</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Connect</h5>
+          <ul style="list-style: none; font-size: 0.875rem;">
+            <li><a href="https://github.com/aegisblock">GitHub</a></li>
+            <li><a href="https://twitter.com/aegisblock">Twitter</a></li>
+            <li><a href="mailto:support@aegisblock.com">Email</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); text-align: center; font-size: 0.875rem; color: var(--color-text-muted);">
+        <p>&copy; 2025 AegisBlock. All rights reserved. Made with ❤️ in India.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

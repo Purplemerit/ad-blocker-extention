@@ -1,0 +1,21 @@
+{
+  "app_name": "AegisBlock",
+  "enabled": "Enabled",
+  "disabled": "Disabled",
+  "blocked_today": "Blocked Today",
+  "this_page": "This Page",
+  "whitelist_site": "Whitelist This Site",
+  "options": "Options",
+  "diagnostics": "Diagnostics",
+  "filter_lists": "Filter Lists",
+  "privacy": "Privacy",
+  "performance": "Performance",
+  "language": "Language",
+  "whitelist": "Whitelist",
+  "import_export": "Import / Export",
+  "license": "License",
+  "free_version": "Free Version",
+  "pro_version": "Pro Version",
+  "upgrade_to_pro": "Upgrade to Pro"
+}
+

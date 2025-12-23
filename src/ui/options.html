@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisBlock Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AegisBlock Settings</h1>
+    </header>
+
+    <div class="content">
+      <section class="section">
+        <h2>Filter Lists</h2>
+        <div class="filter-list">
+          <label class="checkbox-label">
+            <input type="checkbox" id="filterEasylist" checked>
+            <span>EasyList</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="filterEasyprivacy" checked>
+            <span>EasyPrivacy</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="filterIndia" checked>
+            <span>Indian Filters</span>
+          </label>
+        </div>
+        <button id="updateFiltersBtn" class="btn btn-primary">Update Filters Now</button>
+      </section>
+
+      <section class="section">
+        <h2>Privacy</h2>
+        <label class="checkbox-label">
+          <input type="checkbox" id="telemetryOptIn">
+          <span>Enable telemetry (opt-in only)</span>
+        </label>
+        <p class="help-text">Help improve AegisBlock by sharing anonymous usage statistics</p>
+        <button id="clearTelemetryBtn" class="btn btn-secondary">Clear Telemetry Data</button>
+      </section>
+
+      <section class="section">
+        <h2>Performance</h2>
+        <label class="checkbox-label">
+          <input type="checkbox" id="lowMemoryMode">
+          <span>Low Memory Mode</span>
+        </label>
+        <p class="help-text">Use fewer rules for better performance on low-end devices</p>
+      </section>
+
+      <section class="section">
+        <h2>Language</h2>
+        <select id="languageSelect" class="select">
+          <option value="en">English</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+        </select>
+      </section>
+
+      <section class="section">
+        <h2>Whitelist</h2>
+        <div id="whitelistContainer" class="whitelist-container"></div>
+        <button id="addWhitelistBtn" class="btn btn-secondary">Add Domain</button>
+      </section>
+
+      <section class="section">
+        <h2>Import / Export</h2>
+        <div class="import-export">
+          <button id="exportBtn" class="btn btn-primary">Export Settings</button>
+          <button id="importBtn" class="btn btn-secondary">Import Settings</button>
+          <input type="file" id="importFile" accept=".json" style="display: none;">
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>License</h2>
+        <div id="licenseStatus" class="license-status">
+          <span id="licenseText">Free Version</span>
+          <button id="upgradeBtn" class="btn btn-primary">Upgrade to Pro</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>&copy; 2024 AegisBlock. Privacy-first ad blocking.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
+

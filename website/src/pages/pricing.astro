@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Pricing" description="Simple, transparent pricing for AegisBlock. Start with a 7-day free trial, then choose your plan.">
+  <!-- Pricing Hero -->
+  <section style="text-align: center; padding: 4rem 0 2rem;">
+    <div class="container">
+      <h1>Simple, Transparent Pricing</h1>
+      <p class="text-muted" style="font-size: 1.125rem; max-width: 600px; margin: 0 auto;">
+        Start with a 7-day free trial. No credit card required. Cancel anytime.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section>
+    <div class="container">
+      <div class="grid grid-2" style="max-width: 900px; margin: 0 auto;">
+        <!-- Pro Plan -->
+        <div class="card" style="border: 3px solid var(--color-primary); position: relative;">
+          <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--color-primary); color: white; padding: 0.25rem 1rem; border-radius: 1rem; font-size: 0.875rem; font-weight: 600;">
+            RECOMMENDED
+          </div>
+
+          <div style="text-align: center; padding: 2rem 0;">
+            <h3>AegisBlock Pro</h3>
+            <div style="margin: 1.5rem 0;">
+              <span style="font-size: 3rem; font-weight: 700; color: var(--color-primary);">₹499</span>
+              <span class="text-muted">/year</span>
+            </div>
+            <p class="text-muted">Best value for power users</p>
+          </div>
+
+          <ul style="list-style: none; margin: 2rem 0;">
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Unlimited ad blocking</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Advanced filter lists</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Custom filter rules</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Priority email support</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Multi-device sync</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Regular filter updates</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Anti-anti-adblock protection</span>
+            </li>
+          </ul>
+
+          <a href="/download" class="btn btn-primary" style="width: 100%; display: block;">
+            Start Free Trial
+          </a>
+          <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem;">
+            7-day free trial included
+          </p>
+        </div>
+
+        <!-- Basic Plan -->
+        <div class="card">
+          <div style="text-align: center; padding: 2rem 0;">
+            <h3>AegisBlock Basic</h3>
+            <div style="margin: 1.5rem 0;">
+              <span style="font-size: 3rem; font-weight: 700;">₹299</span>
+              <span class="text-muted">/year</span>
+            </div>
+            <p class="text-muted">Essential features</p>
+          </div>
+
+          <ul style="list-style: none; margin: 2rem 0;">
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Essential ad blocking</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Basic filter lists</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Email support</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem;">
+              <span style="color: var(--color-success);">✓</span>
+              <span>Regular updates</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem; opacity: 0.3;">
+              <span>✗</span>
+              <span>Custom filter rules</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem; opacity: 0.3;">
+              <span>✗</span>
+              <span>Priority support</span>
+            </li>
+            <li style="padding: 0.75rem 0; display: flex; gap: 0.5rem; opacity: 0.3;">
+              <span>✗</span>
+              <span>Multi-device sync</span>
+            </li>
+          </ul>
+
+          <a href="/download" class="btn btn-outline" style="width: 100%; display: block;">
+            Start Free Trial
+          </a>
+          <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem;">
+            7-day free trial included
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Methods -->
+  <section class="section-alt">
+    <div class="container text-center">
+      <h2>Secure Payment Options</h2>
+      <p class="text-muted" style="max-width: 600px; margin: 1rem auto 2rem;">
+        Choose your preferred payment method. All transactions are encrypted and secure.
+      </p>
+
+      <div class="grid grid-4">
+        <div>
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💳</div>
+          <h4>Credit/Debit Cards</h4>
+          <p style="font-size: 0.875rem; color: var(--color-text-muted);">Via Stripe</p>
+        </div>
+        <div>
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💰</div>
+          <h4>Razorpay</h4>
+          <p style="font-size: 0.875rem; color: var(--color-text-muted);">Cards, UPI, Wallets</p>
+        </div>
+        <div>
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📱</div>
+          <h4>PhonePe</h4>
+          <p style="font-size: 0.875rem; color: var(--color-text-muted);">UPI & Wallets</p>
+        </div>
+        <div>
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏦</div>
+          <h4>Direct UPI</h4>
+          <p style="font-size: 0.875rem; color: var(--color-text-muted);">GPay, Paytm, BHIM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container-sm">
+      <h2 class="text-center mb-xl">Frequently Asked Questions</h2>
+
+      <div style="max-width: 700px; margin: 0 auto;">
+        <div style="margin-bottom: 2rem;">
+          <h4>What happens after the free trial?</h4>
+          <p>After 7 days, you'll need to purchase a license to continue using AegisBlock. Your settings and data will be preserved.</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <h4>Can I cancel anytime?</h4>
+          <p>Yes! There are no long-term commitments. Your license is valid for one year, and you can choose not to renew.</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <h4>Do you offer refunds?</h4>
+          <p>Yes, we offer a 30-day money-back guarantee. If you're not satisfied, contact us for a full refund.</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <h4>Can I use it on multiple devices?</h4>
+          <p>Yes! Pro plan includes multi-device sync. One license works on all your browsers and devices.</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <h4>Is my payment information secure?</h4>
+          <p>Absolutely. We use industry-standard payment processors (Stripe, Razorpay, PhonePe). We never store your card information.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+    <div class="container">
+      <h2 style="color: white;">Start Your Free Trial Today</h2>
+      <p style="color: rgba(255,255,255,0.9); max-width: 500px; margin: 1rem auto 2rem;">
+        No credit card required. Cancel anytime.
+      </p>
+      <a href="/download" class="btn btn-lg" style="background-color: white; color: #667eea;">
+        Download AegisBlock
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,44 @@
+{
+  "name": "aegisblock",
+  "version": "1.0.0",
+  "description": "Privacy-first ad-blocker optimized for India",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run build:chrome && npm run build:firefox",
+    "build:chrome": "node build.js chrome",
+    "build:firefox": "node build.js firefox",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:e2e:chrome": "jest --config jest.e2e.chrome.config.js",
+    "test:e2e:firefox": "jest --config jest.e2e.firefox.config.js",
+    "lint": "eslint . --ext .js,.jsx",
+    "lint:fix": "eslint . --ext .js,.jsx --fix",
+    "audit": "npm audit",
+    "dev:chrome": "npm run build:chrome && echo 'Load dist/chrome in Chrome developer mode'",
+    "dev:firefox": "npm run build:firefox && echo 'Load dist/firefox in Firefox developer mode'"
+  },
+  "keywords": [
+    "adblock",
+    "privacy",
+    "browser-extension",
+    "india"
+  ],
+  "author": "AegisBlock Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0",
+    "babel-jest": "^29.7.0",
+    "esbuild": "^0.27.2",
+    "eslint": "^8.52.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "playwright": "^1.40.0",
+    "puppeteer": "^24.34.0"
+  },
+  "dependencies": {
+    "bloom-filters": "^1.3.9",
+    "idb": "^7.1.1"
+  }
+}

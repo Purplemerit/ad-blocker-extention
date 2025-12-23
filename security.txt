@@ -1,0 +1,30 @@
+Contact: mailto:security@aegisblock.example.com
+Expires: 2025-12-31T23:59:59.000Z
+Preferred-Languages: en, hi
+Canonical: https://aegisblock.example.com/.well-known/security.txt
+Policy: https://aegisblock.example.com/security-policy
+Acknowledgments: https://aegisblock.example.com/security-hall-of-fame
+
+# AegisBlock Security Policy
+# 
+# We take security seriously. If you discover a security vulnerability,
+# please report it to security@aegisblock.example.com
+#
+# Please include:
+# - Description of the vulnerability
+# - Steps to reproduce
+# - Potential impact
+# - Suggested fix (if any)
+#
+# We will respond within 48 hours and work with you to resolve the issue.
+#
+# Scope:
+# - Browser extension code (Chrome, Firefox)
+# - Server infrastructure (license server, checkout server)
+# - Filter lists and update mechanisms
+#
+# Out of Scope:
+# - Issues in third-party filter lists (report to list maintainers)
+# - Denial of service attacks
+# - Social engineering attacks
+

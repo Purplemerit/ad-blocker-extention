@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    canvas { border: 1px solid #ccc; margin: 10px; }
+    button { padding: 10px 20px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <h1>AegisBlock Icon Generator</h1>
+  <p>Click "Generate Icons" then right-click each canvas to save as PNG</p>
+  <button onclick="generateIcons()">Generate Icons</button>
+  <div id="canvases"></div>
+  
+  <script>
+    function generateIcons() {
+      const sizes = [16, 48, 128];
+      const color = '#667eea';
+      const container = document.getElementById('canvases');
+      container.innerHTML = '';
+      
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        canvas.id = 'icon' + size;
+        const ctx = canvas.getContext('2d');
+        
+        // Draw background
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, size, size);
+        
+        // Draw shield shape
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        const padding = size * 0.15;
+        ctx.moveTo(size/2, padding);
+        ctx.lineTo(size - padding, padding + size * 0.2);
+        ctx.lineTo(size - padding, size - padding);
+        ctx.quadraticCurveTo(size/2, size - padding * 0.5, padding, size - padding);
+        ctx.lineTo(padding, padding + size * 0.2);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Add text "AB"
+        ctx.fillStyle = color;
+        ctx.font = 'bold ' + (size * 0.4) + 'px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('AB', size/2, size/2);
+        
+        const label = document.createElement('p');
+        label.textContent = 'Right-click icon' + size + '.png to save';
+        container.appendChild(label);
+        container.appendChild(canvas);
+      });
+    }
+  </script>
+</body>
+</html>
